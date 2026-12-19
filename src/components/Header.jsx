@@ -4,13 +4,14 @@ import { toggleMenu } from "../utils/appSlice";
 import { useEffect, useState } from "react";
 import { YOUTUBE_SEARCH_API } from "../utils/constant";
 import { cacheResults } from "../utils/searchSlice";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const Header = () => {
   const dispatch = useDispatch();
   const [searchQuerry, setSearchQuerry] = useState("");
   const [searchInfo, setSearchInfo] = useState([]);
   const [showSuggestioons, setShowSuggestions] = useState(false);
+  const navigate = useNavigate();
   const searchCache = useSelector((store) => store.search);
 
   useEffect(() => {
@@ -39,6 +40,11 @@ const Header = () => {
     }
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setShowSuggestions(false);
+    navigate(`/results/?search_query=${searchQuerry} `)
+  }
 
   return (
     <div className="relative h-15">
@@ -51,10 +57,13 @@ const Header = () => {
           >
             ≡
           </div>
-          <div className="flex space-x-1 items-center">
+
+          <Link to="/">
+          <div className="flex space-x-1 cursor-pointer items-center">
             <div className="bg-red-500 h-6 w-8 rounded-lg"></div>
             <p className="text-white text-xl font-bold">EnjoyTube</p>
           </div>
+          </Link>
         </div>
 
         {/* Search Bar */}
@@ -68,20 +77,23 @@ const Header = () => {
             }}
             className="flex w-full relative bg-purple-500 md:border-[1px] justify-end border-0 border-[#7c7366] rounded-3xl items-center"
           >
-            <div className="w-full md:flex hidden  justify-between items-center">
+            <form onSubmit={(e) => handleSubmit(e)} className="w-full md:flex hidden  justify-between items-center">
               <input
+                onClick={() => setShowSuggestions(true)}
+                
                 className=" w-full py- px-4 border-none outline-none placeholder:text-[#7c7366] "
                 type="text"
                 placeholder="Search"
                 value={searchQuerry}
                 onChange={(e) => setSearchQuerry(e.target.value)}
               />
+
               <X
                 width={20}
                 className="mr-2 cursor-pointer"
                 onClick={() => setSearchQuerry("")}
               />
-            </div>
+            </form>
 
             <button className="px-5 md:border-l-[1px] border-none py-2 flex items-center md:bg-transparent rounded-r-full border-solid border-[#7c7366]">
               <Search width={20} className="cursor-pointer" />
@@ -91,12 +103,10 @@ const Header = () => {
               <div className="w-full bg-[#191b1c] absolute overflow-hidden top-13 rounded-2xl">
                 <ul className="bg-red-400"
                      onClick={() => setShowSuggestions(false)}
-
                 >
                   {searchInfo.map((suggestion) => (
                     <Link
-                    key={suggestion}
-                    
+                      key={suggestion} to={`/results/?search_query=${encodeURIComponent(suggestion)}`}                    
                     >
                       <div 
                       

@@ -5,7 +5,7 @@ import store from "./utils/store"
 import WatchPage from "./components/WatchPage"
 import VideoContainer from "./components/VideoContainer"
 import { createBrowserRouter, RouterProvider } from "react-router"
-//import SearchResult from "./components/SearchResult"
+import SearchResult from "./components/SearchResult"
 const App = () => {
   
   const appRouter = createBrowserRouter([
@@ -21,7 +21,10 @@ const App = () => {
           path: "/watch",
           element: <WatchPage />
         },
-       
+       {
+          path: "/results",
+          element: <SearchResult />
+        }
       ]
    }
   ])

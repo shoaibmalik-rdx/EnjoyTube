@@ -167,7 +167,7 @@ export default function Sidebar() {
  
 
   return (
-    <aside className="h-screen mt-16 w-64 overflow-y-auto bg-black px-3 py-3 text-white [scrollbar-width:thin]">
+    <aside className="h-screen  w-64 overflow-y-auto bg-black px-3 py-3 text-white [scrollbar-width:thin]">
       {/* Main */}
       <ul>
         {mainItems.map((item, i) => (

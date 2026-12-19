@@ -5,7 +5,7 @@ import Header from './Header'
 
 const Body = () => {
   return (
-    <div className='flex gap-x- '>
+    <div className='flex gap-x- pt-20 bg-black'>
         <Header />
  
       <Sidebar />
