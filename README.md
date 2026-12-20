@@ -16,6 +16,7 @@ I am developing this project to improve my React.js skills, gain hands-on experi
 - **Reusable Video Cards:** Reusable React components for displaying video thumbnails and information.
 - **Watch Page:** Dedicated page for viewing selected videos.
 - **Search Result Page:** Search Result Page implement with search api.
+- **Comment** Video Comment Section Logic.
 - **Search Functionality:** Interactive search with suggestions and dynamic search results.
 
 ---

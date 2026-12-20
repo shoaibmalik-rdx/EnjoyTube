@@ -165,7 +165,7 @@ const WatchPage = () => {
 
       </div>
 
-      <CommentContainer />     
+      <CommentContainer videoId={videoId} />     
     </div>
   );
 };
