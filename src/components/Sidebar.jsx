@@ -19,12 +19,6 @@ const Icon = ({ children }) => (
 );
 
 const icons = {
-  Home: (
-    <Icon>
-      <path d="M4 10.5 12 4l8 6.5V20H4z" />
-      <path d="M10 20v-6h4v6" />
-    </Icon>
-  ),
   Shorts: (
     <Icon>
       <circle cx="12" cy="12" r="9" />
@@ -123,26 +117,61 @@ const icons = {
   ),
 };
 
-const mainItems = ["Home", "Shorts", "Subscriptions"];
-const youItems = ["History", "Playlists", "Your videos", "Watch later", "Liked videos"];
-const channels = ["Code with Harry", "Chai aur Code", "Akshay Saini", "Thapa Technical"];
-const exploreItems = ["Movies", "Gaming", "News", "Sports", "Learning", "Fashion & Beauty", "Music", "Live"];
+const mainItems = ["Shorts", "Subscriptions"];
+const youItems = [
+  "History",
+  "Playlists",
+  "Your videos",
+  "Watch later",
+  "Liked videos",
+];
+const channels = [
+  "Code with Harry",
+  "Chai aur Code",
+  "Akshay Saini",
+  "Thapa Technical",
+];
+const exploreItems = [
+  "Movies",
+  "Gaming",
+  "News",
+  "Sports",
+  "Learning",
+  "Fashion & Beauty",
+  "Music",
+  "Live",
+];
 
-const footerRow1 = ["About", "Press", "Copyright", "Contact us", "Creators", "Advertise", "Developers"];
-const footerRow2 = ["Terms", "Privacy", "Policy & Safety", "How YouTube works", "Test new features"];
+const footerRow1 = [
+  "About",
+  "Press",
+  "Copyright",
+  "Contact us",
+  "Creators",
+  "Advertise",
+  "Developers",
+];
+const footerRow2 = [
+  "Terms",
+  "Privacy",
+  "Policy & Safety",
+  "How YouTube works",
+  "Test new features",
+];
 
 const Divider = () => <hr className="my-3 border-t border-white/20" />;
 
 const NavItem = ({ label }) => (
   <li>
-    <Link  to="/"
+    <Link
+      to="/"
       className={`flex items-center gap-5 rounded-xl px-3 py-2.5 text-[15px] text-white transition-colors hover:bg-cyan-950
        "bg-gray-800
       `}
     >
       {icons[label]}
-      <span>{label}</span> 
-      </Link>
+      <span>{label}</span>
+    </Link>
   </li>
 );
 
@@ -161,15 +190,20 @@ const ChannelItem = ({ name }) => (
 );
 
 export default function Sidebar() {
-
-  const isMenuOpen = useSelector(store => store.app.isMenuOpen)
-  if(!isMenuOpen) return null;
- 
+  const isMenuOpen = useSelector((store) => store.app.isMenuOpen);
+  if (!isMenuOpen) return null;
 
   return (
-    <aside className="h-screen  w-64 overflow-y-auto bg-black px-3 py-3 text-white [scrollbar-width:thin]">
+    <aside className="sticky top-16 z-20 md:block hidden h-[calc(100dvh-4rem)] w-16 shrink-0 overflow-x-hidden overflow-y-auto bg-[#0b0c0d] px-1.5 py-3 text-white sm:w-60 sm:px-3">
       {/* Main */}
       <ul>
+        <div className="flex pl-3 py-2 gap-x-4 bg-gray-600 rounded-xl">
+          <Icon>
+            <path d="M4 10.5 12 4l8 6.5V20H4z" />
+            <path d="M10 20v-6h4v6" />
+          </Icon>
+          <li>Home</li>
+        </div>
         {mainItems.map((item, i) => (
           <NavItem key={item} label={item} active={i === 0} />
         ))}
@@ -178,7 +212,10 @@ export default function Sidebar() {
       <Divider />
 
       {/* You */}
-      <a href="#" className="flex items-center gap-1 px-3 py-2 text-base font-medium">
+      <a
+        href="#"
+        className="flex items-center gap-1 px-3 py-2 text-base font-medium"
+      >
         You
         <svg
           xmlns="http://www.w3.org/2000/svg"

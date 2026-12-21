@@ -1,6 +1,8 @@
 
 import { Link, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
+import { getTimeAgo } from "../utils/getTimeAgo";
+import SearchShimmer from "./SearchShimmer";
 
 const SearchResult = () => {
 
@@ -21,18 +23,12 @@ const SearchResult = () => {
         const API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY;
 
         const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(searchQuery)}&type=video&maxResults=40&key=${API_KEY}`;
-
         const response = await fetch(url);
-
         const data = await response.json();
-
-        console.log(data);
-
         setVideos(data.items || []);
 
       } catch (err) {
         setError(err.message)
-        console.log("Error:", err.message)
       } finally {
         setLoading(false);
       }
@@ -44,9 +40,9 @@ const SearchResult = () => {
  
   }, [searchQuery]);
 
-  if (loading) return <h1 className="px-5">Loading...</h1>;
+  if (loading) return <SearchShimmer />
   if(error) return <h1 className="px-5 text-4xl font-bold text-red-600 ">Error: Something went wrong {error}</h1>
-
+  
   return (
     <div className="px-5">
 
@@ -65,15 +61,17 @@ const SearchResult = () => {
 
           <img
             src={video.snippet.thumbnails.medium.url}
-            className="w-64 rounded-lg"
+            className="sm:max-w-64 max-w-44 w-full rounded-lg"
             alt="Video thumbnail"
           />
 
           <div>
-            <h2 className="group-hover:text-blue-500">{video.snippet.title}</h2>
+            <h2 className="group-hover:text-blue-500 md:text-base text-sm">{video.snippet.title}</h2>
 
-            <p className="text-gray-400">
-              {video.snippet.channelTitle}
+            <p className="text-sm text-gray-500 my-2">{getTimeAgo(video?.snippet?.publishedAt)}</p>
+
+            <p className="text-gray-400 text-sm">
+              {video.snippet.channelTitle} 
             </p>
 
           </div>

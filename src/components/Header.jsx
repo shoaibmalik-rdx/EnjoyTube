@@ -18,7 +18,7 @@ const Header = () => {
     const timer = setTimeout(() => {
       if (searchCache[searchQuerry]) setSearchInfo(searchCache[searchQuerry]);
       else getSearchSuggestions();
-    }, 200);
+    }, 300);
 
     return () => {
       clearTimeout(timer);
@@ -47,27 +47,27 @@ const Header = () => {
   }
 
   return (
-    <div className="relative h-15">
-      <div className="flex fixed top-0 z-10 w-full max-w-[1600px] justify-between bg-black mx-auto px-4 py-3 items-center">
+    <div className="relative h-16">
+      <div className="fixed top-0 left-0 z-10 flex w-full max-w-[1600px] items-center justify-between gap-2 bg-[#0b0c0d] px-3 py-2 sm:px-4 md:left-1/2 md:-translate-x-1/2 md:gap-4">
         {/* Hamburger & n\Name */}
-        <div className="flex space-x-4  items-center">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <div
-            className="text-3xl -mt-1 cursor-pointer items-center flex"
+            className="flex cursor-pointer items-center text-3xl -mt-1"
             onClick={() => dispatch(toggleMenu())}
           >
             ≡
           </div>
 
           <Link to="/">
-          <div className="flex space-x-1 cursor-pointer items-center">
-            <div className="bg-red-500 h-6 w-8 rounded-lg"></div>
-            <p className="text-white text-xl font-bold">EnjoyTube</p>
+          <div className="flex cursor-pointer items-center gap-1">
+            <div className="flex h-5 w-7 items-center justify-center rounded-md bg-red-600 sm:h-6 sm:w-8"></div>
+            <p className="text-base font-bold text-white sm:text-xl">EnjoyTube</p>
           </div>
           </Link>
         </div>
 
         {/* Search Bar */}
-        <div className="flex max-w-[700px] w-full md:justify-center justify-end md:space-x-5  items-center md:mx-4">
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-2 sm:gap-3 md:mx-4 md:max-w-[700px]">
           <div
             tabIndex={-1}
             onFocus={() => setShowSuggestions(true)}
@@ -75,13 +75,13 @@ const Header = () => {
               if (!e.currentTarget.contains(e.relatedTarget))
                 setShowSuggestions(false);
             }}
-            className="flex w-full relative bg-purple-500 md:border-[1px] justify-end border-0 border-[#7c7366] rounded-3xl items-center"
+            className="relative flex w-full items-center justify-end overflow-visible rounded-full border border-[#303030] bg-[#121212]"
           >
-            <form onSubmit={(e) => handleSubmit(e)} className="w-full md:flex hidden  justify-between items-center">
+            <form onSubmit={(e) => handleSubmit(e)} className="flex w-full min-w-0 items-center justify-between">
               <input
                 onClick={() => setShowSuggestions(true)}
                 
-                className=" w-full py- px-4 border-none outline-none placeholder:text-[#7c7366] "
+                className="w-full min-w-0 bg-transparent px-3 py-2 text-sm text-white outline-none placeholder:text-[#aaaaaa] sm:px-4"
                 type="text"
                 placeholder="Search"
                 value={searchQuerry}
@@ -90,18 +90,18 @@ const Header = () => {
 
               <X
                 width={20}
-                className="mr-2 cursor-pointer"
+                className="mr-2 shrink-0 cursor-pointer text-[#aaaaaa] hover:text-white"
                 onClick={() => setSearchQuerry("")}
               />
             </form>
 
-            <button className="px-5 md:border-l-[1px] border-none py-2 flex items-center md:bg-transparent rounded-r-full border-solid border-[#7c7366]">
+            <button className="flex shrink-0 items-center rounded-r-full border-l border-[#303030] bg-[#222222] px-3 py-2 text-white hover:bg-[#303030] sm:px-5">
               <Search width={20} className="cursor-pointer" />
             </button>
 
             {showSuggestioons && (
-              <div className="w-full bg-[#191b1c] absolute overflow-hidden top-13 rounded-2xl">
-                <ul className="bg-red-400"
+              <div className="absolute top-12 z-20 w-full overflow-hidden rounded-xl border border-[#303030] bg-[#212121] shadow-xl">
+                <ul className="bg-[#212121] py-1 text-white"
                      onClick={() => setShowSuggestions(false)}
                 >
                   {searchInfo.map((suggestion) => (
@@ -110,7 +110,7 @@ const Header = () => {
                     >
                       <div 
                       
-                      className="flex gap-x-4 cursor-pointer px-4 py-2 hover:bg-[#3d3e3e] w-full">
+                      className="flex w-full cursor-pointer items-center gap-4 px-4 py-2 text-sm text-white hover:bg-[#3d3e3e]">
                         <Search width={14} />
                         <li>{suggestion}</li>
                       </div>
@@ -121,18 +121,18 @@ const Header = () => {
             )}
           </div>
 
-          <div className="bg-[#312e29] py-2 px-3 mr-4 md:block hidden rounded-full">
+          <div className="hidden rounded-full bg-[#222222] p-2 text-white hover:bg-[#303030] md:mr-4 md:block">
             <Mic width={20} className="cursor-pointer " />
           </div>
         </div>
 
         {/* Accounts info & messages */}
-        <div className="flex gap-x-4 items-center relative">
-          <Video width={20} className="sm:block hidden" />
-          <p className="sm:block hidden">Create</p>
-          <Bell width={20} />
-          <div className="bg-cyan-400 px-3 py-1 rounded-full ml-2">S</div>
-          <div className="absolute top-0 right-[62px]  px-1 bg-red-500 rounded-full text-[10px]">
+        <div className="relative flex shrink-0 items-center gap-2 text-white sm:gap-4">
+          <Video width={20} className="hidden sm:block" />
+          <p className="hidden sm:block">Create</p>
+          <Bell className="sm:block hidden" width={20} />
+          <div className="ml-1 rounded-full bg-[#065fd4] px-2.5 py-1 text-sm text-white sm:ml-2 sm:px-3">S</div>
+          <div className="absolute -right-1 -top-1 rounded-full bg-[#cc0000] px-1 text-[10px] text-white sm:right-[62px]">
             9+
           </div>
         </div>

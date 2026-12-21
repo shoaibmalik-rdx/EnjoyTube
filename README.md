@@ -7,6 +7,22 @@ I am developing this project to improve my React.js skills, gain hands-on experi
 
 ---
 
+## 🎯 Why I Built StreamTube
+- While building projects, it's very easy to focus only on making the UI look good.
+- I wanted this project to focus more on what happens behind the UI.
+- For example:
+- How does a search suggestion system work?
+- How can repeated search requests be avoided?
+- How can API results be cached?
+- How can infinite scrolling be implemented?
+- How should video details and channel details be fetched?
+- How can comments be loaded progressively?
+- How should global state be managed?
+- How should a page behave while API data is still loading?
+- Those questions became the real project.
+
+---
+
 ## ✨ Core Features
 
 - **Header:** Search input with interactive search functionality.
@@ -17,6 +33,7 @@ I am developing this project to improve my React.js skills, gain hands-on experi
 - **Watch Page:** Dedicated page for viewing selected videos.
 - **Search Result Page:** Search Result Page implement with search api.
 - **Comment** Video Comment Section Logic.
+- **Infinite Scrolling** Implement Infinite Scrolling in Home Page Videos and Comments.
 - **Search Functionality:** Interactive search with suggestions and dynamic search results.
 
 ---
@@ -98,3 +115,13 @@ When the same query is entered again, the application doesn't need to make anoth
 This helps reduce unnecessary network requests and makes repeated searches faster.
 
 ---
+
+## 🧰 Tech Stack
+
+- React
+- JavaScript
+- React Router DOM
+- Tailwind CSS
+- Tailwind CSS
+- Redux Toolkit
+- React Redux

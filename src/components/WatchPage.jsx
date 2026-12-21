@@ -2,9 +2,22 @@ import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { closeMenu } from "../utils/appSlice";
 import { useSearchParams } from "react-router";
-import { BadgeCheck, ChevronDown, ChevronUp, Download, MoreHorizontal, Share2, ThumbsDown, ThumbsUp } from "lucide-react";
+import {
+  BadgeCheck,
+  ChevronDown,
+  ChevronUp,
+  Download,
+  MoreHorizontal,
+  Share2,
+  ThumbsDown,
+  ThumbsUp,
+} from "lucide-react";
 import { useVideoData } from "../utils/useVideoData";
 import CommentContainer from "./CommentContainer";
+import Shimmer from "./Shimmer";
+import {getTimeAgo, formatViews} from "../utils/getTimeAgo"
+
+
 const WatchPage = () => {
   const dispatch = useDispatch();
   const [searchParams] = useSearchParams();
@@ -17,89 +30,64 @@ const WatchPage = () => {
     dispatch(closeMenu());
   }, []);
 
+  const { videoData, loading, error } = useVideoData(videoId);
 
-  const {videoData, loading, error} = useVideoData(videoId);
+  const { title, channelTitle, description, publishedAt, thumbnails } =
+    videoData?.snippet || {};
+  const { likeCount, viewCount } = videoData?.statistics || {};
+  const setDuration = getTimeAgo(publishedAt)
+  const setView = formatViews(viewCount)
+  const formatLike = formatViews(likeCount)
 
-  const {title, channelTitle, thumbnails, description, publishedAt} = videoData?.snippet || {};
-  const {likeCount, viewCount} = videoData?.statistics || {};
-
-  if(error) return <p className="text-4xl text-red-700 font-bold">Error: {error}</p>
-  if(loading) return <p className="text-4xl font-bold">Loading</p>
-  
-
-/*   const getVideoDet = async () => {
-    try{
-      const videoDetail = await fetch(
-      `https://youtube.googleapis.com/youtube/v3/videos?part=snippet%2CcontentDetails%2Cstatistics&id=${videoId}&key=${API_KEY}`,
-    );
-    const data = await videoDetail.json();
-    console.log(data?.items[0]);
-    
-    setVideoData(data?.items[0]);
-    }
-    catch(err) {
-      console.log(err.message, "shoaib malikkkkkkkkkkk");
-    }
-  };
-
-  useEffect(() => {
-    getVideoDet();
-  }, []);
- */
-
-
-//  const { channelTitle, title, description } = videoData?.snippet || {}
-
+  if (error)
+    return <p className="text-4xl text-red-700 font-bold">Error: {error}</p>;
+  if (loading) return <Shimmer />;
 
   const pill =
-    "flex items-center gap-2 px-4 h-9 rounded-full bg-[#1d2021] hover:bg-white/20 text-sm font-medium transition";
- 
+    "flex h-9 shrink-0 items-center gap-2 rounded-full bg-[#272727] px-4 text-sm font-medium text-white transition hover:bg-[#3f3f3f]";
 
   return (
-    <div className="mt-4 ml-5 max-w-6xl">
-      <div className=" rounded-2xl bg-red-400 ">
+    <div className="mx-auto mt-4 w-full max-w-6xl px-3 text-white sm:px-5 lg:px-6">
+      <div className="w-full aspect-video relative overflow-hidden rounded-xl bg-black">
         <iframe
-          className="rounded-2xl"
-          width="1100"
-          height="600"
-          src={`https://www.youtube.com/embed/${videoId}`}
+          className="absolute top-0 left-0 w-full h-full border-0"
+          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1`}
           title="YouTube video player"
-          frameBorder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         ></iframe>
       </div>
 
-
-      
       <div>
-        <h1 className="font-semibold text-xl mt-4">{title}</h1>
+        <h1 className="mt-4 break-words text-lg font-semibold text-white sm:text-xl">
+          {title}
+        </h1>
 
         <div>
-          {/* Common pill button style (YouTube jaisa) */}
-          <div className=" text-white py-4">
-            <div className="w-full mx-auto">
+          {/*video detail*/}
+          <div className="py-4 text-white">
+            <div className="mx-auto w-full">
               {/* Row 1: Channel + Actions */}
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 {/* Channel */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-white text-black grid place-items-center text-xs font-bold">
-                    {channelTitle}
+                <div className="flex min-w-0 flex-wrap items-center gap-3">
+                  <div className=" shrink-0  overflow-hidden rounded-full bg-[#272727]">
+                    <img className="h-14 w-14 object-cover" src={thumbnails?.high?.url} alt="channel-logo" />
                   </div>
-                  <div className="leading-tight">
-                    <p className="flex items-center gap-1 font-semibold">
-                      {channelTitle}
+                  <div className="min-w-0 leading-tight">
+                    <p className="flex flex-wrap items-center gap-1 font-semibold text-white">
+                      {channelTitle} 
                       <BadgeCheck size={14} className="text-gray-400" />
                     </p>
-                    <p className="text-xs text-gray-400">4.5M subscribers</p>
+                    <p className="text-xs text-[#aaaaaa]">4.5M subscribers</p>
                   </div>
                   <button
                     onClick={() => setSubscribed(!subscribed)}
-                    className={`ml-2 px-4 h-9 rounded-full text-sm font-medium transition ${
+                    className={`ml-2 h-9 shrink-0 rounded-full px-4 text-sm font-medium transition ${
                       subscribed
-                        ? "bg-white/10 hover:bg-white/20"
-                        : "bg-white text-black hover:bg-gray-200"
+                        ? "bg-[#272727] text-white hover:bg-[#3f3f3f]"
+                        : "bg-white text-black hover:bg-[#e5e5e5]"
                     }`}
                   >
                     {subscribed ? "Subscribed" : "Subscribe"}
@@ -107,13 +95,13 @@ const WatchPage = () => {
                 </div>
 
                 {/* Actions: mobile pe scroll hoga */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-                  <div className="flex items-center rounded-full bg-[#1d2021] hover:bg-white/20 h-9 shrink-0">
-                    <button className="flex items-center gap-2 px-4 h-full rounded-l-full hover:bg-white/20 text-sm font-medium">
-                      <ThumbsUp size={18} /> {likeCount}
+                <div className="flex w-full min-w-0 items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:w-auto lg:max-w-[55%]">
+                  <div className="flex h-9 shrink-0 items-center rounded-full bg-[#272727] hover:bg-[#3f3f3f]">
+                    <button className="flex h-full items-center gap-2 rounded-l-full px-4 text-sm font-medium hover:bg-[#3f3f3f]">
+                      <ThumbsUp size={18} /> {formatLike}
                     </button>
-                    <span className="w-px h-5 bg-white/20" />
-                    <button className="px-4 h-full rounded-r-full hover:bg-white/20">
+                    <span className="h-5 w-px bg-[#505050]" />
+                    <button className="h-full rounded-r-full px-4 hover:bg-[#3f3f3f]">
                       <ThumbsDown size={18} />
                     </button>
                   </div>
@@ -124,24 +112,28 @@ const WatchPage = () => {
                   <button className={`${pill} shrink-0`}>
                     <Download size={18} /> Download
                   </button>
-                  <button className="w-9 h-9 shrink-0 rounded-full bg-[#1d2021] hover:bg-white/20 grid place-items-center">
+                  <button className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#272727] hover:bg-[#3f3f3f]">
                     <MoreHorizontal size={18} />
                   </button>
                 </div>
               </div>
 
+
+
               {/* Row 2: Description box */}
               <div
                 onClick={() => !open && setOpen(true)}
-                className="mt-4 rounded-xl bg-[#1d2021] p-3 text-sm cursor-pointer hover:bg-white/15 transition"
+                className="mt-4 cursor-pointer rounded-xl bg-[#272727] p-3 text-sm text-white transition hover:bg-[#303030] sm:p-4"
               >
-                <p className="font-semibold">{viewCount} views &nbsp; {publishedAt}, 2026</p>
-                <p className={`mt-1 ${open ? "" : "line-clamp-2"}`}>
+                <p className="font-semibold text-white">
+                  {setView} views &nbsp; {setDuration}, 2026
+                </p>
+                <p className="whitespace-pre-line">
                   The operation begins! 🔥
                   {open && (
                     <>
                       <br />
-                 {description}
+                      {description}
                     </>
                   )}
                 </p>
@@ -150,7 +142,7 @@ const WatchPage = () => {
                     e.stopPropagation();
                     setOpen(!open);
                   }}
-                  className="mt-2 flex items-center gap-1 font-semibold"
+                  className="mt-2 flex items-center gap-1 cursor-pointer font-semibold text-white"
                 >
                   {open ? "Show less" : "Show more"}
                   {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -159,13 +151,9 @@ const WatchPage = () => {
             </div>
           </div>
         </div>
-
-    
-
-
       </div>
 
-      <CommentContainer videoId={videoId} />     
+      <CommentContainer videoId={videoId} />
     </div>
   );
 };
