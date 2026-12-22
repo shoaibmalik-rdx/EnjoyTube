@@ -61,12 +61,12 @@ const SearchResult = () => {
 
           <img
             src={video.snippet.thumbnails.medium.url}
-            className="sm:max-w-64 max-w-44 w-full rounded-lg"
+            className="sm:max-w-64 max-w-36 w-full rounded-lg"
             alt="Video thumbnail"
           />
 
           <div>
-            <h2 className="group-hover:text-blue-500 md:text-base text-sm">{video.snippet.title}</h2>
+            <h2 className="group-hover:text-blue-500 line-clamp-3 md:text-base text-sm">{video.snippet.title}</h2>
 
             <p className="text-sm text-gray-500 my-2">{getTimeAgo(video?.snippet?.publishedAt)}</p>
 
